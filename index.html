@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذ الذكية للتعليم عن بُعد</title>
+    <style>
+        /* الألوان والتصميم الفخم للمنصة */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #1a2a6c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 16px;
+            color: #f5af19;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .welcome-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        /* كروت الكورسات */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 20px;
+            margin: 0 0 10px 0;
+            color: #1a2a6c;
+        }
+        .card-price {
+            font-size: 18px;
+            color: #e67e22;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn-buy {
+            display: block;
+            background-color: #27ae60;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn-buy:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط العنوان العلوي -->
+    <header>
+        <h1>منصة الأستاذ التعليمية 🎓</h1>
+        <p>أقوى منصة لشرح المناهج والامتحانات أونلاين</p>
+    </header><div style="text-align: center; margin-top: 20px;">
+    <a href="dashboard.html" style="background-color: #b21f1f; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">🔑 الدخول كـ مدرس (لوحة التحكم)</a>
+</div>
+
+    <div class="container">
+        <!-- رسالة ترحيبية بالطلاب -->
+        <div class="welcome-box">
+            <h2>مرحباً بك في مستقبل التعليم الرقمي 🚀</h2>
+            <p>اختر مادتك وابدأ رحلة التفوق الآن مع أقوى الأساتذة</p>
+        </div>
+
+        <!-- شبكة الكورسات المعروضة للبيع -->
+        <div class="courses-grid">
+
+            <!-- كورس 1 -->
+            <div class="card">
+                <div class="card-img">شرح الفيزياء ⚡</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الفيزياء الشامل - الترم الثاني</h3>
+                    <div class="card-price">150 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس 2 -->
+            <div class="card">
+                <div class="card-img">شرح التاريخ 📚</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس التاريخ والقصص التاريخية كاملة</h3>
+                    <div class="card-price">120 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس 3 -->
+            <div class="card">
+                <div class="card-img">شرح الإنجليزي ✍️</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس القواعد والكلمات وضمان الدرجة النهائية</h3>
+                    <div class="card-price">130 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div><!-- كورس كيمياء -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #00b4db, #0083b0);">شرح الكيمياء 🧪</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الكيمياء والتحليلات والمعادلات كاملة</h3>
+                    <div class="card-price">140 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس لغة عربية -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #11998e, #38ef7d);">اللغة العربية 📖</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس العربي الشامل (النحو، البلاغة، والأدب)</h3>
+                    <div class="card-price">150 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس رياضيات -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #f12711, #f5af19);">الرياضيات 📐</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الجبر والتفاضل وحساب المثلثات</h3>
+                    <div class="card-price">160 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس فلسفة -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #654ea3, #eaafc8);">الفلسفة والمنطق 🧠</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الفلسفة والمنطق والتفكير العلمي</h3>
+                    <div class="card-price">110 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس تربية وطنية -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #3a7bd5, #3a6073);">التربية الوطنية 🦅</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس التربية الوطنية وملخص المنهج في حصتين</h3>
+                    <div class="card-price">50 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+<!-- كورس كيمياء -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #00b4db, #0083b0);">شرح الكيمياء 🧪</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الكيمياء والتحليلات والمعادلات كاملة</h3>
+                    <div class="card-price">140 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس لغة عربية -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #11998e, #38ef7d);">اللغة العربية 📖</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس العربي الشامل (النحو، البلاغة، والأدب)</h3>
+                    <div class="card-price">150 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس رياضيات -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #f12711, #f5af19);">الرياضيات 📐</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الجبر والتفاضل وحساب المثلثات</h3>
+                    <div class="card-price">160 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس فلسفة -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #654ea3, #eaafc8);">الفلسفة والمنطق 🧠</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس الفلسفة والمنطق والتفكير العلمي</h3>
+                    <div class="card-price">110 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+
+            <!-- كورس تربية وطنية -->
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #3a7bd5, #3a6073);">التربية الوطنية 🦅</div>
+                <div class="card-content">
+                    <h3 class="card-title">كورس التربية الوطنية وملخص المنهج في حصتين</h3>
+                    <div class="card-price">50 جنيه مصري</div>
+                    <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ربط مكتبات Firebase في صفحة الطلاب -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            databaseURL: "https://smart-teacher-platform-default-rtdb.firebaseio.com/"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
+
+        // قراءة الكورسات الجديدة وعرضها في الصفحة
+        const coursesGrid = document.querySelector('.courses-grid');
+
+        database.ref('courses').on('child_added', (snapshot) => {
+            const course = snapshot.val();
+
+            // تحديد لون خلفية الكارت بناءً على المادة
+            let bgGradient = 'linear-gradient(135deg, #1e3c72, #2a5298)';
+            if (course.subject === 'كيمياء') bgGradient = 'linear-gradient(135deg, #00b4db, #0083b0)';
+            if (course.subject === 'لغة عربية') bgGradient = 'linear-gradient(135deg, #11998e, #38ef7d)';
+            if (course.subject === 'رياضيات') bgGradient = 'linear-gradient(135deg, #f12711, #f5af19)';
+            if (course.subject === 'فيزياء') bgGradient = 'linear-gradient(135deg, #4b6cb7, #182848)';
+            if (course.subject === 'تاريخ') bgGradient = 'linear-gradient(135deg, #833ab4, #fd1d1d)';
+
+            // بناء كارت الكورس الجديد المرفوع من المدرس
+            const cardHTML = `
+                <div class="card" style="border: 2px solid #ff9f43;">
+                    <div class="card-img" style="background: ${bgGradient}">${course.subject} (جديد) ✨</div>
+                    <div class="card-content">
+                        <h3 class="card-title">${course.title}</h3>
+                        <div class="card-price">${course.price} جنيه مصري</div>
+                        <a href="#" class="btn-buy" onclick="alert('سيتم تحويلك لبوابة الدفع فودافون كاش أو فوري قريباً!')">اشترك في الكورس الآن</a>
+                    </div>
+                </div>
+            `;
+
+            // إضافة الكارت في أول القائمة فوق عشان الطلاب تشوفه علطول
+            coursesGrid.insertAdjacentHTML('afterbegin', cardHTML);
+        });
+    </script>
+</body>
+</html>

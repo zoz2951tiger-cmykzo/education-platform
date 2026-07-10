@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأستاذ - إدارة المنصة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f3f8;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #1a2a6c;
+            height: 100vh;
+            position: fixed;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            font-size: 22px;
+            color: #f5af19;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar a:hover {
+            background-color: #b21f1f;
+        }
+        .main-content {
+            margin-right: 250px;
+            padding: 40px;
+        }
+        .header-dash {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 600px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background-color: #1a2a6c;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background-color: #b21f1f;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة الجانبية للوحة التحكم -->
+    <div class="sidebar">
+        <h2>لوحة التحكم ⚙️</h2>
+        <a href="#">📊 الإحصائيات العامة</a>
+        <a href="#">➕ إضافة كورس جديد</a>
+        <a href="#">🎥 رفع الفيديوهات</a>
+        <a href="#">💰 الأرباح والاشتراكات</a>
+    </div><a href="index.html" style="background-color: #27ae60; color: white; font-weight: bold; text-align: center;">🏠 عرض المنصة للطلاب</a>
+
+    <!-- المحتوى الأساسي -->
+    <div class="main-content">
+        <div class="header-dash">
+            <h1>أهلاً بك يا أستاذنا في لوحتك الذكية 👋</h1>
+            <p>من هنا تقدر تتحكم في المنصة بالكامل وترفع موادك للطلبة.</p>
+        </div>
+
+        <!-- فورمة إضافة كورس جديد -->
+        <div class="form-box">
+            <h2>➕ إضافة كورس أو حصة جديدة</h2>
+
+            <div class="form-group">
+                <label>اسم الكورس أو الحصة:</label>
+                <input type="text" placeholder="مثال: مراجعة ليلة الامتحان في الفيزياء">
+            </div>
+
+            <div class="form-group">
+                <label>اختر المادة:</label>
+                <select>
+                    <option>فيزياء</option>
+                    <option>تاريخ</option>
+                    <option>إنجليزي</option>
+                    <option>كيمياء</option>
+                    <option>لغة عربية</option>
+                    <option>رياضيات</option>
+                    <option>فلسفة ومنطق</option>
+                    <option>تربية وطنية</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>سعر الحصة للمشاهدة (بالجنيه المصري):</label>
+                <input type="number" placeholder="مثال: 100">
+            </div>
+
+            <div class="form-group">
+                <label>رابط فيديو الشرح (YouTube أو Vimeo):</label>
+                <input type="text" placeholder="حط لينك الفيديو هنا">
+            </div>
+
+            <button class="btn-submit" onclick="alert('يا أستاذنا، تم نشر الكورس بنجاح على المنصة وستظهر للطلاب فوراً!')">انشر الكورس الآن 🚀</button>
+        </div>
+    </div>
+<!-- ربط مكتبات Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // إعدادات قاعدة البيانات الافتراضية للمنصة
+        const firebaseConfig = {
+            databaseURL: "https://smart-teacher-platform-default-rtdb.firebaseio.com/"
+        };
+
+        // تشغيل الفايربيز
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
+
+        // كود تشغيل زرار النشر وحفظ البيانات
+        document.querySelector('.btn-submit').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // قراءة البيانات اللي المدرس كتبها
+            const courseTitle = document.querySelector('input[type="text"]').value;
+            const courseSubject = document.querySelector('select').value;
+            const coursePrice = document.querySelector('input[type="number"]').value;
+
+            if(!courseTitle || !coursePrice) {
+                alert('من فضلك املأ جميع الحقول أولاً يا أستاذنا!');
+                return;
+            }
+
+            // حفظ البيانات في الفايربيز
+            const newCourseRef = database.ref('courses').push();
+            newCourseRef.set({
+                title: courseTitle,
+                subject: courseSubject,
+                price: coursePrice,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            }).then(() => {
+                alert('🔥 تم نشر الكورس بنجاح وحفظه في قاعدة البيانات، وسيظهر للطلاب فوراً!');
+                // تفريغ الحقول بعد النشر
+                document.querySelector('input[type="text"]').value = '';
+                document.querySelector('input[type="number"]').value = '';
+            }).catch((error) => {
+                alert('حدث خطأ أثناء الحفظ: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>
